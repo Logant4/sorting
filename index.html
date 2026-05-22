@@ -3,250 +3,261 @@
 <head>
 <meta charset="UTF-8">
 <title>Sorting Algorithm Hub</title>
-
 <style>
 * { box-sizing: border-box; }
-
 body {
-    margin: 0;
-    font-family: system-ui, Arial, sans-serif;
-    background: linear-gradient(135deg,#eef2ff,#f8fafc);
-    color: #172033;
+ margin: 0;
+ font-family: system-ui, Arial, sans-serif;
+ background: linear-gradient(135deg,#eef2ff,#f8fafc);
+ color: #172033;
 }
-
-/* HEADER */
 header {
-    background: #111827;
-    color: white;
-    text-align: center;
-    padding: 20px;
+ background: #111827;
+ color: white;
+ text-align: center;
+ padding: 20px;
 }
-
-/* TABS */
 .tabs {
-    display: flex;
-    background: #1f2937;
+ display: flex;
+ background: #1f2937;
 }
-
 .tab {
-    flex: 1;
-    padding: 15px;
-    text-align: center;
-    color: white;
-    cursor: pointer;
-    font-weight: bold;
+ flex: 1;
+ padding: 15px;
+ text-align: center;
+ color: white;
+ cursor: pointer;
+ font-weight: bold;
 }
-
 .tab:hover { background: #374151; }
 .active-tab { background: #2563eb; }
-
-/* PANEL STYLE (matches your game UI) */
 .panel {
-    background: rgba(255,255,255,.96);
-    border: 1px solid #e5e7eb;
-    border-radius: 18px;
-    padding: 20px;
-    margin: 20px;
-    box-shadow: 0 12px 32px #0f172a22;
+ background: rgba(255,255,255,.96);
+ border: 1px solid #e5e7eb;
+ border-radius: 18px;
+ padding: 20px;
+ margin: 20px;
+ box-shadow: 0 12px 32px #0f172a22;
 }
-
-/* CONTENT */
 .content { display: none; }
 .active-content { display: block; }
-
 h2 { margin-top: 0; }
-
 pre {
-    background: #f3f4f6;
-    padding: 12px;
-    border-radius: 12px;
-    overflow-x: auto;
+ background: #f3f4f6;
+ padding: 12px;
+ border-radius: 12px;
+ overflow-x: auto;
 }
-
-/* BUTTONS */
 button {
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 16px;
-    font-weight: bold;
-    cursor: pointer;
+ background: #2563eb;
+ color: white;
+ border: none;
+ border-radius: 12px;
+ padding: 12px 16px;
+ font-weight: bold;
+ cursor: pointer;
 }
-
 button:hover { filter: brightness(0.95); }
-
-.section {
-    margin-bottom: 20px;
-}
-
+.section { margin-bottom: 20px; }
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>Sorting Algorithms Learning Hub</h1>
-<p>Learn how each algorithm works before playing the game</p>
+<p>Learn how each algorithm works, compare them, then play the game</p>
 </header>
 
 <div class="tabs">
-    <div class="tab active-tab" onclick="openTab(event,'bubble')">Bubble Sort</div>
-    <div class="tab" onclick="openTab(event,'merge')">Merge Sort</div>
-    <div class="tab" onclick="openTab(event,'insertion')">Insertion Sort</div>
+ <div class="tab active-tab" onclick="openTab(event,'bubble')">Bubble Sort</div>
+ <div class="tab" onclick="openTab(event,'merge')">Merge Sort</div>
+ <div class="tab" onclick="openTab(event,'insertion')">Insertion Sort</div>
 </div>
 
 <!-- BUBBLE SORT -->
 <div id="bubble" class="content active-content">
-
 <div class="panel">
 <h2>Bubble Sort</h2>
 
 <div class="section">
 <h3>📘 How it works</h3>
-<p>
-Bubble sort repeatedly goes through the list, comparing two neighbouring values at a time. 
-If they are in the wrong order, they are swapped. After one full pass, the largest value “bubbles up” 
-to the end of the list. The process continues again and again until no swaps are needed, which means the list is sorted.
-</p>
+<p>Repeatedly compares adjacent values and swaps them if they are in the wrong order. The largest values move to the end each pass.</p>
 </div>
 
 <div class="section">
-<h3>🧠 Pseudocode (OCR GCSE)</h3>
+<h3>🧠 Pseudocode</h3>
 <pre>
 REPEAT
-    swapped ← FALSE
-    FOR i ← 0 TO length - 2
-        IF list[i] > list[i + 1] THEN
-            SWAP list[i], list[i+1]
-            swapped ← TRUE
-        ENDIF
-    NEXT i
+ swapped ← FALSE
+ FOR i ← 0 TO length - 2
+  IF list[i] > list[i + 1] THEN
+   SWAP list[i], list[i+1]
+   swapped ← TRUE
+  ENDIF
+ NEXT i
 UNTIL swapped = FALSE
 </pre>
 </div>
 
 <div class="section">
-<h3>💬 Step-by-step explanation</h3>
-<p>
-Start at the beginning and look at the first two numbers. If the left one is bigger, swap them. 
-Move along one position and repeat this process. When you reach the end, the biggest number will be in the correct place. 
-Now go back to the start and do it again, ignoring the last sorted value. Keep repeating until you go through the list without swapping anything.
-</p>
+<h3>💬 Step-by-step</h3>
+<p>Compare each pair, swap if needed, repeat passes until no swaps occur.</p>
 </div>
 
-<button onclick="window.open('bubble_sort.html','_blank')">
-▶ Open Bubble Sort Game
-</button>
+<div class="section">
+<h3>⚡ Key facts</h3>
+<ul>
+<li>The slowest for large random lists</li>
+<li>No extra memory needed</li>
+<li>Stable</li>
+<li>Repeated passes until sorted</li>
+</ul>
+</div>
 
+<div class="section">
+<h3>✅ Advantages</h3>
+<ul>
+<li>Simple to understand</li>
+<li>No extra memory</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>❌ Disadvantages</h3>
+<ul>
+<li>Very slow</li>
+<li>Inefficient</li>
+</ul>
+</div>
+
+<button onclick="window.open('bubble_sort.html','_blank')">▶ Open Game</button>
 </div>
 </div>
 
 <!-- MERGE SORT -->
 <div id="merge" class="content">
-
 <div class="panel">
 <h2>Merge Sort</h2>
 
 <div class="section">
 <h3>📘 How it works</h3>
-<p>
-Merge sort works by splitting a list into smaller parts over and over again until each part contains 
-only one value. These small parts are then combined back together in order. When merging, the algorithm 
-always compares the first values from each list and takes the smallest one first. This continues until the full list is rebuilt in sorted order.
-</p>
+<p>Splits list and merges back sorted (divide and conquer).</p>
 </div>
 
 <div class="section">
-<h3>🧠 Pseudocode (OCR GCSE)</h3>
+<h3>🧠 Pseudocode</h3>
 <pre>
 FUNCTION mergeSort(list)
-    IF length ≤ 1 THEN
-        RETURN list
-    ENDIF
-
-    middle ← length DIV 2
-    left ← mergeSort(first half)
-    right ← mergeSort(second half)
-
-    RETURN merge(left, right)
+ IF length ≤ 1 THEN RETURN list
+ middle ← length DIV 2
+ left ← mergeSort(first half)
+ right ← mergeSort(second half)
+ RETURN merge(left, right)
 END FUNCTION
 </pre>
 </div>
 
 <div class="section">
-<h3>💬 Step-by-step explanation</h3>
-<p>
-Start with the full list and split it into two halves. Then split those halves again and keep going until every part is just a single number. 
-Next, begin merging them back together. Each time you combine two lists, compare the first values and take the smaller one first. 
-Keep doing this until everything is merged back into one fully sorted list.
-</p>
+<h3>💬 Step-by-step</h3>
+<p>Split into halves until single values, then merge back in order.</p>
 </div>
 
-<button onclick="window.open('merge_sort.html','_blank')">
-▶ Open Merge Sort Game
-</button>
+<div class="section">
+<h3>⚡ Key facts</h3>
+<ul>
+<li>Fastest for large datasets</li>
+<li>Divide and conquer</li>
+<li>Needs extra memory</li>
+<li>Uses recursion</li>
+</ul>
+</div>
 
+<div class="section">
+<h3>✅ Advantages</h3>
+<ul>
+<li>Very efficient for large data</li>
+<li>Consistent performance</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>❌ Disadvantages</h3>
+<ul>
+<li>Extra memory needed</li>
+<li>More complex</li>
+</ul>
+</div>
+
+<button onclick="window.open('merge_sort.html','_blank')">▶ Open Game</button>
 </div>
 </div>
 
 <!-- INSERTION SORT -->
 <div id="insertion" class="content">
-
 <div class="panel">
 <h2>Insertion Sort</h2>
 
 <div class="section">
 <h3>📘 How it works</h3>
-<p>
-Insertion sort builds a sorted section of the list one item at a time. It takes each new value and inserts it into the correct position within the already sorted part. 
-It works in the same way you might sort playing cards in your hand.
-</p>
+<p>Inserts each value into correct position.</p>
 </div>
 
 <div class="section">
-<h3>🧠 Pseudocode (OCR GCSE)</h3>
+<h3>🧠 Pseudocode</h3>
 <pre>
 FOR i ← 1 TO length - 1
-    key ← list[i]
-    j ← i - 1
-
-    WHILE j ≥ 0 AND list[j] > key
-        list[j + 1] ← list[j]
-        j ← j - 1
-    ENDWHILE
-
-    list[j + 1] ← key
+ key ← list[i]
+ j ← i - 1
+ WHILE j ≥ 0 AND list[j] > key
+  list[j + 1] ← list[j]
+  j ← j - 1
+ ENDWHILE
+ list[j + 1] ← key
 NEXT i
 </pre>
 </div>
 
 <div class="section">
-<h3>💬 Step-by-step explanation</h3>
-<p>
-Start with the second number and compare it with the one before it. If it is smaller, move it left into the correct spot. 
-Then move to the next number and repeat. Each time, place the number into its correct position in the sorted part of the list. 
-Keep going until everything is in order.
-</p>
+<h3>💬 Step-by-step</h3>
+<p>Take each value and insert into sorted part (like cards).</p>
 </div>
 
-<button onclick="window.open('insertion_sort.html','_blank')">
-▶ Open Insertion Sort Game
-</button>
+<div class="section">
+<h3>⚡ Key facts</h3>
+<ul>
+<li>Fast for nearly sorted lists</li>
+<li>Slow for large random lists</li>
+<li>No extra memory</li>
+<li>Stable</li>
+</ul>
+</div>
 
+<div class="section">
+<h3>✅ Advantages</h3>
+<ul>
+<li>Good for nearly sorted data</li>
+<li>Simple</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>❌ Disadvantages</h3>
+<ul>
+<li>Slow on large lists</li>
+</ul>
+</div>
+
+<button onclick="window.open('insertion_sort.html','_blank')">▶ Open Game</button>
 </div>
 </div>
 
 <script>
 function openTab(evt, id) {
-    let contents = document.querySelectorAll(".content");
-    let tabs = document.querySelectorAll(".tab");
-
-    contents.forEach(c => c.classList.remove("active-content"));
-    tabs.forEach(t => t.classList.remove("active-tab"));
-
-    document.getElementById(id).classList.add("active-content");
-    evt.currentTarget.classList.add("active-tab");
+ let contents = document.querySelectorAll(".content");
+ let tabs = document.querySelectorAll(".tab");
+ contents.forEach(c => c.classList.remove("active-content"));
+ tabs.forEach(t => t.classList.remove("active-tab"));
+ document.getElementById(id).classList.add("active-content");
+ evt.currentTarget.classList.add("active-tab");
 }
 </script>
 
